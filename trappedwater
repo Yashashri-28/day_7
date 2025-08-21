@@ -1,0 +1,48 @@
+public class TrappingRainWater {
+
+    public static int trap(int[] height) {
+        int n = height.length;
+        if (n < 3) return 0;  // At least 3 bars needed to trap water
+
+        int left = 0, right = n - 1;
+        int leftMax = 0, rightMax = 0;
+        int water = 0;
+
+        while (left < right) {
+            if (height[left] < height[right]) {
+                if (height[left] >= leftMax) {
+                    leftMax = height[left]; // update boundary
+                } else {
+                    water += leftMax - height[left]; // trap water
+                }
+                left++;
+            } else {
+                if (height[right] >= rightMax) {
+                    rightMax = height[right];
+                } else {
+                    water += rightMax - height[right];
+                }
+                right--;
+            }
+        }
+        return water;
+    }
+
+    public static void main(String[] args) {
+        // Test Cases
+        int[] h1 = {0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1};
+        System.out.println("Trapped water: " + trap(h1)); // 6
+
+        int[] h2 = {4, 2, 0, 3, 2, 5};
+        System.out.println("Trapped water: " + trap(h2)); // 9
+
+        int[] h3 = {1, 1, 1};
+        System.out.println("Trapped water: " + trap(h3)); // 0
+
+        int[] h4 = {5};
+        System.out.println("Trapped water: " + trap(h4)); // 0
+
+        int[] h5 = {2, 0, 2};
+        System.out.println("Trapped water: " + trap(h5)); // 2
+    }
+}
